@@ -96,7 +96,7 @@ function loadSekkiData() {
         if (preg_match('/^\d{2}-\d{2}$/', $dateKey)) {
             $sekkiData[$dateKey] = [
                 'type' => '二十四節気',
-                'name' => $sekki['和名'] ?? '',
+                'name' => $sekki['節気名'] ?? $sekki['和名'] ?? '',
                 'reading' => $sekki['読み'] ?? ''
             ];
             logMessage("24節気データ追加: {$dateKey} {$sekkiData[$dateKey]['name']}");

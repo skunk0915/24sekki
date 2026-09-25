@@ -117,12 +117,64 @@ function isValidSubscription(subscription) {
   return true;
 }
 
+// CSV文字列を正しくパースする共通関数（ダブルクォート内の改行やカンマに対応）
+function parseCsvContent(fileContent) {
+  const lines = fileContent.replace(/\r\n?/g, '\n').split('\n');
+  if (lines.length === 0) return [];
+
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^\ufeff/, ''));
+  const results = [];
+  let currentRow = [];
+  let inQuotes = false;
+  let currentValue = '';
+
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line && i === lines.length - 1 && !inQuotes) continue;
+
+    for (let j = 0; j < line.length; j++) {
+      const char = line[j];
+
+      if (char === '"') {
+        if (inQuotes && line[j + 1] === '"') {
+          currentValue += '"';
+          j++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (char === ',' && !inQuotes) {
+        currentRow.push(currentValue);
+        currentValue = '';
+      } else {
+        currentValue += char;
+      }
+    }
+
+    if (!inQuotes) {
+      currentRow.push(currentValue);
+      currentValue = '';
+
+      if (currentRow.length >= headers.length) {
+        const entry = {};
+        headers.forEach((header, index) => {
+          entry[header] = (currentRow[index] || '').trim();
+        });
+        results.push(entry);
+        currentRow = [];
+      }
+    } else {
+      currentValue += '\n';
+    }
+  }
+
+  return results;
+}
+
 // 七十二候データをCSVから読み込む関数
 function loadKouData() {
   try {
     const fs = require('fs');
     const path = require('path');
-    const results = [];
 
     // プロジェクトルートの72kou.csvを探索して読み込む
     const candidatePaths = [
@@ -131,7 +183,6 @@ function loadKouData() {
       path.join(process.cwd(), '72kou.csv')      // カレントディレクトリ
     ];
 
-    // 最初に存在するパスを採用
     const csvPath = candidatePaths.find(p => fs.existsSync(p));
     console.log(`[scheduler] 七十二候CSV検索パス: ${candidatePaths.join(' | ')}`);
 
@@ -140,70 +191,8 @@ function loadKouData() {
       return null;
     }
 
-    // ファイルを一度に読み込む
     const fileContent = fs.readFileSync(csvPath, 'utf8');
-
-    // 改行コードを統一してから行に分割
-    const lines = fileContent.replace(/\r\n?/g, '\n').split('\n');
-    if (lines.length === 0) {
-      console.error('[scheduler] CSVファイルが空です');
-      return null;
-    }
-
-    // ヘッダー行を取得（BOMを除去）
-    const headers = lines[0].split(',').map(h => h.trim().replace(/^\ufeff/, ''));
-
-    // データ行を処理（複数行にまたがる値を考慮）
-    let currentRow = [];
-    let inQuotes = false;
-    let currentValue = '';
-
-    // ヘッダー行を除くすべての行を処理
-    for (let i = 1; i < lines.length; i++) {
-      const line = lines[i];
-      if (!line && i === lines.length - 1) continue;
-
-      for (let j = 0; j < line.length; j++) {
-        const char = line[j];
-
-        // ダブルクォーテーションの処理
-        if (char === '"') {
-          if (inQuotes && line[j + 1] === '"') {
-            // エスケープされたダブルクォーテーション
-            currentValue += '"';
-            j++; // 次の文字をスキップ
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (char === ',' && !inQuotes) {
-          // カンマで区切る（ダブルクォーテーション内でない場合）
-          currentRow.push(currentValue);
-          currentValue = '';
-        } else {
-          currentValue += char;
-        }
-      }
-
-      // 行末の処理
-      if (!inQuotes) {
-        // 現在の値を追加
-        currentRow.push(currentValue);
-        currentValue = '';
-
-        // 行が完了したらエントリを追加
-        if (currentRow.length >= headers.length) {
-          const entry = {};
-          headers.forEach((header, index) => {
-            entry[header] = (currentRow[index] || '').trim();
-          });
-          results.push(entry);
-          currentRow = [];
-        }
-      } else {
-        // 改行が含まれる値の続き
-        currentValue += '\n';
-      }
-    }
+    const results = parseCsvContent(fileContent);
 
     console.log(`[scheduler] 七十二候データを読み込みました: ${results.length}件`);
     return results;
@@ -232,21 +221,9 @@ function loadSekkiData() {
     }
 
     const fileContent = fs.readFileSync(csvPath, 'utf8');
-    const lines = fileContent.replace(/\r\n?/g, '\n').split('\n').filter(l => l.trim().length > 0);
-    if (lines.length <= 1) return null;
+    const results = parseCsvContent(fileContent);
 
-    const headers = lines[0].split(',').map(h => h.trim().replace(/^\ufeff/, ''));
-    const results = [];
-
-    for (let i = 1; i < lines.length; i++) {
-      const cols = lines[i].split(',').map(c => c.trim().replace(/^"|"$/g, ''));
-      const entry = {};
-      headers.forEach((h, idx) => {
-        entry[h] = cols[idx] || '';
-      });
-      results.push(entry);
-    }
-
+    console.log(`[scheduler] 二十四節気データを読み込みました: ${results.length}件`);
     return results;
   } catch (error) {
     console.error('[scheduler] 24sekki.csv の読み込みエラー:', error);
@@ -386,8 +363,9 @@ app.get('/send', async (req, res) => {
 
     const title = currentSekki.name;
     const body = `${currentSekki.name}：${currentSekki.kou_name || ''}`;
+    const targetUrl = currentSekki.id ? `/index.php?type=sekki&idx=${currentSekki.id - 1}` : '/index.php';
 
-    const result = await sendNotificationToAll(title, body);
+    const result = await sendNotificationToAll(title, body, targetUrl);
     res.send(`通知送信完了: 成功=${result.success}, 失敗=${result.failed}`);
   } catch (err) {
     console.error(err);
@@ -433,8 +411,9 @@ app.get('/check-sekki-change', async (req, res) => {
     if (isChanged) {
       const title = currentSekki.name;
       const body = `${currentSekki.name}：${currentSekki.kou_name || ''}`;
+      const targetUrl = currentSekki.id ? `/index.php?type=sekki&idx=${currentSekki.id - 1}` : '/index.php';
 
-      const result = await sendNotificationToAll(title, body);
+      const result = await sendNotificationToAll(title, body, targetUrl);
       return res.json({
         changed: true,
         previous: previousSekki,
@@ -744,7 +723,7 @@ async function sendScheduledNotifications() {
       try {
         await webpush.sendNotification(sub, payload);
         success++;
-        console.log(`[scheduler] 通知送信成功 (${sub.notifyTime}): ${notifyTitle}`);
+        console.log(`[scheduler] 通知送信成功 (${sub.notifyTime}): ${notifyTitle} (URL: ${targetUrl})`);
       } catch (err) {
         failed++;
         console.error('[scheduler] 通知送信失敗:', err.message);
