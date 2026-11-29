@@ -107,3 +107,12 @@ AI: Androidのホーム画面でPWAアイコンがレガシーアイコン扱い
 - service-worker.js
 - README.md
 - chat.txt
+
+
+2026-11-29 10:34:15
+USER: 余計な枠はなくなったが他のアイコンとサイズが違う
+AI: 新しいスクリーンショットをピクセル解析したところ、外側に他アイコンと同サイズ（幅145px）の薄い白グレーのスクワークル枠が残っており、その内側に85%サイズ（幅124px）の角丸四角として新しいmaskableアイコンではなく旧アイコン（icon-512.png）がそのまま使用されていることが判明しました。旧Service Worker（v13）およびブラウザのキャッシュにより古いmanifest.jsonが読み込まれた可能性が高いため、index.phpおよびcalendar.phpのmanifest参照にキャッシュバスティング用クエリ（manifest.json?v=2）を付与してカゴヤVPS本番環境へ反映しました。あわせて実機での直接確認用にワイヤレスデバッグ（ADB）接続も案内しました。
+編集したファイルパス:
+- index.php
+- calendar.php
+- chat.txt
