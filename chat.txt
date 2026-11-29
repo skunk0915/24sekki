@@ -133,3 +133,15 @@ AI: AndroidのPWA起動時に上下へ白いシステムバー領域が出てい
 - service-worker.js
 - README.md
 - chat.txt
+
+2026-11-29 21:21:39
+USER: 背景画像が表示されなくなりました。
+AI: 直前の改修でhtml要素にbackground: #000を追加したことにより、body要素のbackground: #000がキャンバスへ伝播せずz-index: 0に描画され、z-index: -2の背景画像（.background）およびz-index: -1の.overlayを覆い隠していた問題を修正しました。css/style.scssにてbodyのbackgroundをtransparentに変更し、負のz-indexを廃止して.background: 0 / .overlay: 1 / .content: 2の明示的な重なり順へ改めました。SCSS再コンパイル、CSS参照クエリのv=3更新、service-worker.jsのキャッシュv16更新を行い、カゴヤVPS本番環境へ反映しました。
+編集したファイルパス:
+- css/style.scss
+- css/style.css
+- index.php
+- calendar.php
+- kou.php
+- service-worker.js
+- chat.txt

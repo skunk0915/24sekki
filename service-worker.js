@@ -1,6 +1,6 @@
-const CACHE_NAME = 'koyomi-cache-v15'; // バージョン更新
+const CACHE_NAME = 'koyomi-cache-v16'; // バージョン更新
 const urlsToCache = [
-  './css/style.css?v=2',
+  './css/style.css?v=3',
   './css/calendar.css?v=2',
   './js/scripts.js',
   './js/horizon-scroll.js',
