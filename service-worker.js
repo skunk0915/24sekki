@@ -1,4 +1,4 @@
-const CACHE_NAME = 'koyomi-cache-v13'; // バージョン更新
+const CACHE_NAME = 'koyomi-cache-v14'; // バージョン更新
 const urlsToCache = [
   './css/style.css',
   './css/column-style.css',
@@ -6,12 +6,13 @@ const urlsToCache = [
   './js/horizon-scroll.js',
   './js/config.js',
   './js/app.js',
-  './manifest.json',
   './img/favicon/favicon-16.png',
   './img/favicon/favicon-32.png',
   './img/favicon/favicon-48.png',
   './img/favicon/icon-192.png',
   './img/favicon/icon-512.png',
+  './img/favicon/icon-192-maskable.png',
+  './img/favicon/icon-512-maskable.png',
   './img/favicon/apple-touch-icon.png',
   './img/favicon/favicon.ico'
 ];
@@ -45,9 +46,10 @@ self.addEventListener('fetch', function(event) {
   const isPhp = url.pathname.endsWith('.php') || url.pathname.includes('.php');
   const isApi = url.pathname.includes('/api/');
   const isRoot = url.pathname === '/' || url.pathname.endsWith('/');
+  const isManifest = url.pathname.endsWith('manifest.json');
 
-  // HTMLページ・PHP・APIへのリクエストは常にネットワークから最新を取得
-  if (isNavigate || isPhp || isApi || isRoot) {
+  // HTMLページ・PHP・API・manifest.jsonへのリクエストは常にネットワークから最新を取得
+  if (isNavigate || isPhp || isApi || isRoot || isManifest) {
     event.respondWith(fetch(event.request));
     return;
   }

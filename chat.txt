@@ -95,3 +95,15 @@ AI: 外付けHDD（/Volumes/8TB/pj外部/24sekki）への移行に伴い、プ�
 編集したファイルパス:
 - （相対パス設計のためコード修正なし）
 - chat.txt
+
+
+2026-11-29 10:22:00
+USER: なんかアイコンの外枠が他のアイコンと違ってosのアイコン枠に馴染んでない
+AI: Androidのホーム画面でPWAアイコンがレガシーアイコン扱い（丸切り抜き＋背景枠）になりOSのアイコン枠に馴染まなかった原因は、manifest.jsonにpurpose: "maskable"のアイコンが未定義だったためでした。既存アイコンから背景グラデーションと4つの季節モチーフを分離し、Android Adaptive Iconのセーフゾーン（80%円・66.7%表示窓のどちらでも切れないサイズ）に中央配置した専用アイコン（icon-192-maskable.png / icon-512-maskable.png）を生成しました。manifest.jsonへmaskable定義を追加し、service-worker.jsのキャッシュバージョンをv14へ更新してmanifest.jsonをネットワーク優先取得へ変更した上でカゴヤVPS本番環境へ反映し、配信（HTTP 200）を確認しました。
+編集したファイルパス:
+- img/favicon/icon-192-maskable.png
+- img/favicon/icon-512-maskable.png
+- manifest.json
+- service-worker.js
+- README.md
+- chat.txt
