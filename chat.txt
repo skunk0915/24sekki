@@ -116,3 +116,20 @@ AI: 新しいスクリーンショットをピクセル解析したところ、�
 - index.php
 - calendar.php
 - chat.txt
+
+
+2026-11-29 20:51:00
+USER: AndroidのGalaxyで上下にスペースが出るのが微妙なのですが、これって背景画像を全面に表示できませんでしたかね？
+AI: AndroidのPWA起動時に上下へ白いシステムバー領域が出ていた原因（manifest.jsonのtheme_color: "transparent"がAndroidでは無効扱いになる点、display: "standalone"およびviewport-fit=cover未指定）を特定し、iOS側の挙動への影響を抑えつつフルスクリーン全面表示に対応する改修を実施しました。manifest.jsonへdisplay_override: ["fullscreen", "standalone"]（display: "standalone"維持によりiOSの既存動作・通知を保護）とtheme_color / background_color: "#000000"を設定し、index.php・calendar.php・kou.phpにviewport-fit=coverとキャッシュバスティングクエリを追加。SCSS（css/style.scss, css/calendar.scss）を作成・コンパイルして背景画像・オーバーレイをposition: fixedで全面配置しつつ、本文・一覧側には100dvhとenv(safe-area-inset-*)を適用してカメラ穴やノッチとの文字被りを防止しました。あわせてservice-worker.jsのキャッシュバージョンをv15へ更新し、カゴヤVPS本番環境へ反映して各ファイルの配信を確認しました。
+編集したファイルパス:
+- manifest.json
+- index.php
+- calendar.php
+- kou.php
+- css/style.scss
+- css/style.css
+- css/calendar.scss
+- css/calendar.css
+- service-worker.js
+- README.md
+- chat.txt

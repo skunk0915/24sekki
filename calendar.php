@@ -53,16 +53,16 @@ $from_idx = isset($_GET['idx']) ? (int)$_GET['idx'] : -1;
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>二十四節気と七十二候 - 日本の季節</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/calendar.css?v=2">
     <!-- PWA対応 -->
-    <link rel="manifest" href="manifest.json?v=2">
-    <meta name="theme-color" content="transparent">
+    <link rel="manifest" href="manifest.json?v=3">
+    <meta name="theme-color" content="#f6f5f0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="暦アプリ">

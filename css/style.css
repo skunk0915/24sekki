@@ -1,435 +1,446 @@
-@import url('https://fonts.googleapis.com/css2?family=Hina+Mincho&display=swap');
-
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Hina+Mincho&display=swap");
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  background: #000;
 }
 
 body {
-    font-family: 'Hina Mincho', serif;
-    color: #fff;
-    background: #000;
-    overflow: hidden;
-    height: 100vh;
-    width: 100vw;
-    font-size: 18px;
-    letter-spacing: 0.1em;
+  font-family: "Hina Mincho", serif;
+  color: #fff;
+  background: #000;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  font-size: 18px;
+  letter-spacing: 0.1em;
 }
 
 .background {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -2;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
 }
 
 .background img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.3);
-    z-index: -1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: -1;
 }
 
 .kou-list {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .kou-list ul {
-    background: rgba(0, 0, 0, 0.7);
-    border-radius: 8px;
-    padding: 1em 2em;
-    max-height: 60vh;
-    overflow-y: auto;
-    list-style: none;
-    width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  padding: 1em 2em;
+  max-height: 60vh;
+  overflow-y: auto;
+  list-style: none;
+  width: 100%;
 }
 
 .kou-list li {
-    margin: 0.5em 0;
+  margin: 0.5em 0;
 }
 
 .kou-list a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 /* タブ機能のスタイル */
 .calendar-tabs {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1em;
-    width: 80%;
-    max-width: 600px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1em;
+  width: 80%;
+  max-width: 600px;
 }
 
 .tab-button {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 6px;
-    padding: 0.5em 1.5em;
-    margin: 0 0.5em;
-    font-size: 1em;
-    cursor: pointer;
-    transition: background 0.3s;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 0.5em 1.5em;
+  margin: 0 0.5em;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
 .tab-button:hover {
-    background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .tab-button.active {
-    background: rgba(255, 255, 255, 0.4);
-    font-weight: bold;
+  background: rgba(255, 255, 255, 0.4);
+  font-weight: bold;
 }
 
 .tab-content {
-    display: none;
-    width: 80%;
-    max-width: 600px;
+  display: none;
+  width: 80%;
+  max-width: 600px;
 }
 
 .tab-content.active {
-    display: block;
+  display: block;
 }
 
 .menu-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 80%;
-    max-width: 600px;
-    margin-top: 1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 80%;
+  max-width: 600px;
+  margin-top: 1em;
 }
 
 .calendar-link {
-    color: #fff;
-    text-decoration: none;
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 6px;
-    padding: 0.5em 1.5em;
-    transition: background 0.3s;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 0.5em 1.5em;
+  transition: background 0.3s;
 }
 
 .calendar-link:hover {
-    background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .kou-list.hidden {
-    display: none;
+  display: none;
 }
 
 .content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .vertical-text {
-    writing-mode: vertical-rl;
-    -webkit-writing-mode: vertical-rl;
-    -ms-writing-mode: tb-rl;
-    text-orientation: upright;
-    max-height: 100vh;
-    max-width: 100%;
-    padding: 1rem 0;
-    overflow-x: auto;
-    text-shadow: 0 0 5px black;
-    align-items: center;
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  -ms-writing-mode: tb-rl;
+  text-orientation: upright;
+  max-height: 100vh;
+  max-height: 100dvh;
+  max-width: 100%;
+  padding-top: calc(1rem + env(safe-area-inset-top));
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overflow-x: auto;
+  text-shadow: 0 0 5px black;
+  align-items: center;
 }
 
 .title-container {
-    display: flex;
-    flex-direction: row;
+  display: flex;
+  flex-direction: row;
 }
+
 .title-container .includes {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    margin-top: 1em;
-    font-size: 1.5em;
-    border-top: 1px solid;
-    padding-top: 1em;
-    letter-spacing: .2em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  margin-top: 1em;
+  font-size: 1.5em;
+  border-top: 1px solid;
+  padding-top: 1em;
+  letter-spacing: 0.2em;
 }
+
 .title-container .includes a {
-    display: block;
-    color: #fff;
-    text-decoration: none;
+  display: block;
+  color: #fff;
+  text-decoration: none;
 }
 
 .main-title {
-    font-size: 5rem;
-    font-weight: normal;
-    letter-spacing: 0.1em;
+  font-size: 5rem;
+  font-weight: normal;
+  letter-spacing: 0.1em;
 }
 
 .sub-title {
-    font-size: 1.5rem;
-    font-weight: normal;
-    letter-spacing: 0.05em;
-    margin-right: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
 }
 
 .description {
-    line-height: 2.5;
-    letter-spacing: 0.2em;
-    white-space: pre-line;
-    text-shadow: 0 0 5px black;
-    margin-left: 2rem;
+  line-height: 2.5;
+  letter-spacing: 0.2em;
+  white-space: pre-line;
+  text-shadow: 0 0 5px black;
+  margin-left: 2rem;
 }
 
 .date {
-    writing-mode: horizontal-tb;
-    text-align: center;
+  writing-mode: horizontal-tb;
+  text-align: center;
 }
 
 /* スクロールバーのカスタマイズ */
 .vertical-text::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  width: 8px;
+  height: 8px;
 }
 
 .vertical-text::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.3);
-    border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
 }
 
 .vertical-text::-webkit-scrollbar-track {
-    background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 #menuBtn,
 #closeMenu,
 .back {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 6px;
-    padding: 0.5em 1.5em;
-    margin: 1em 0;
-    font-size: 1em;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: background 0.3s;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 0.5em 1.5em;
+  margin: 1em 0;
+  font-size: 1em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.3s;
 }
 
 #menuBtn:hover,
 #closeMenu:hover,
 .back:hover,
 .calendar-button:hover {
-    background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .back {
-    position: absolute;
-    top: 1em;
-    left: 1em;
+  position: absolute;
+  top: calc(1em + env(safe-area-inset-top));
+  left: calc(1em + env(safe-area-inset-left));
 }
 
 .kou-range {
-    margin-top: 2em;
-    font-size: 1.1em;
-    color: #333;
+  margin-top: 2em;
+  font-size: 1.1em;
+  color: #333;
 }
 
 /* 二十四節気に含まれる七十二候リストのスタイル */
 .related-kou-list {
-    margin: 20px 0;
-    background-color: rgba(255, 255, 255, 0.6);
-    padding: 10px;
-    border-radius: 4px;
-    text-align: center;
+  margin: 20px 0;
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 10px;
+  border-radius: 4px;
+  text-align: center;
 }
 
 .related-kou-title {
-    font-size: 0.9rem;
-    margin-bottom: 8px;
-    font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  font-weight: bold;
 }
 
 .related-kou-list ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .related-kou-list li {
-    margin: 3px 5px;
+  margin: 3px 5px;
 }
 
 .related-kou-list a {
-    color: rgba(0, 0, 0, 0.8);
-    text-decoration: none;
-    padding: 2px 5px;
-    border-radius: 3px;
-    font-size: 0.85rem;
-    transition: all 0.3s ease;
-    display: inline-block;
+  color: rgba(0, 0, 0, 0.8);
+  text-decoration: none;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  display: inline-block;
 }
 
 .related-kou-list a:hover {
-    background-color: rgba(255, 255, 255, 0.9);
-    color: #000;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #000;
 }
 
 /* 二十四節気リンクのスタイル */
 .sekki-link {
-    text-align: center;
-    writing-mode:horizontal-tb;
-
+  text-align: center;
+  writing-mode: horizontal-tb;
 }
 
 .sekki-link a {
-    color: #fff;
-    text-decoration: none;
-    padding: 0 0 1em;
-    display: block;
-    transition: all 0.3s ease;
-    border-bottom: 1px solid #fff;
-    font-size: 1.5em;
-    line-height: 1;
-    margin-bottom: 1em;
-    letter-spacing: 0.5em;
-    text-indent: 0.5em;
-}
-
-.sekki-link a:hover {
+  color: #fff;
+  text-decoration: none;
+  padding: 0 0 1em;
+  display: block;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #fff;
+  font-size: 1.5em;
+  line-height: 1;
+  margin-bottom: 1em;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
 }
 
 /* ナビゲーションボタンのスタイル */
 .navigation {
-    display: flex;
-    justify-content: space-between;
-    letter-spacing: .3em;
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: 0.3em;
 }
 
 .nav-button {
-    display: block;
-    padding: 1em;
-    color: #fff;
-    text-decoration: none;
-    flex: 1;
-    text-align: center;
-    border-right: 1px solid #ffffff77;
+  display: block;
+  padding: 1em;
+  color: #fff;
+  text-decoration: none;
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.4666666667);
 }
 
 .nav-button:hover {
-    background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .calendar-button {
-    display: block;
-    padding: 1em;
-    color: #fff;
-    text-decoration: none;
-    flex: 1;
-    text-align: center;
-    border-top: 1px solid #ffffff77;
-    border-bottom: 1px solid #ffffff77;
-    border-right: 1px solid #ffffff77;
+  display: block;
+  padding: 1em;
+  color: #fff;
+  text-decoration: none;
+  flex: 1;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.4666666667);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4666666667);
+  border-right: 1px solid rgba(255, 255, 255, 0.4666666667);
 }
 
 .calendar-button:hover {
-    background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* コラム解説のスタイル */
 .column-section {
-    margin-right: 8em;
-    margin-left: 2em;
+  margin-right: 8em;
+  margin-left: 2em;
 }
 
 .column-title {
-    font-size: 2em;
-    font-weight: normal;
-    letter-spacing: 0.1em;
-    margin-left: 2em;
+  font-size: 2em;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  margin-left: 2em;
 }
 
 .column-item {
-    margin-bottom: 1.5em;
+  margin-bottom: 1.5em;
 }
 
 .column-term {
-    font-size: 1.4em;
-    font-weight: bold;
-    letter-spacing: 0.3em;
-    margin-left: 1em;
-    background: #ffffff33;
-    padding: 0.5em;
+  font-size: 1.4em;
+  font-weight: bold;
+  letter-spacing: 0.3em;
+  margin-left: 1em;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5em;
 }
 
 .column-reading {
-    font-size: 0.5em;
-    letter-spacing: 0.2em;
-    font-weight: normal;
-    color: rgba(255, 255, 255, 0.8);
-    text-align: center;
-    line-height: 1;
-    padding-bottom: 0.2em;
+  font-size: 0.5em;
+  letter-spacing: 0.2em;
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  line-height: 1;
+  padding-bottom: 0.2em;
 }
 
 .column-description {
-    line-height: 2.5;
-    margin-left: 4em;
-    letter-spacing: .2em;
-
+  line-height: 2.5;
+  margin-left: 4em;
+  letter-spacing: 0.2em;
 }
 
 /* 節気ページでの候ごとのコラム解説 */
 .column-kou-section {
-    margin-bottom: 2em;
-    padding-bottom: 1em;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .column-kou-title {
-    font-size: 1.6em;
-    font-weight: normal;
-    letter-spacing: 0.1em;
-    margin-bottom: 1em;
-    color: rgba(255, 255, 255, 0.8);
-    padding-bottom: 0.5em;
-    border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+  font-size: 1.6em;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  margin-bottom: 1em;
+  color: rgba(255, 255, 255, 0.8);
+  padding-bottom: 0.5em;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
 }
 
 /* 縦書きレイアウト調整 */
 .vertical-text .column-section {
-    writing-mode: vertical-rl;
-    -webkit-writing-mode: vertical-rl;
-    -ms-writing-mode: tb-rl;
-    text-orientation: upright;
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  -ms-writing-mode: tb-rl;
+  text-orientation: upright;
 }

@@ -30,5 +30,7 @@
   `24sekki.csv` の本文内に改行が含まれていたため、Node.jsプッシュサーバー側での単純な行分割（`split('\n')`）により節気データが不正に分割され、秋分のインデックスがズレて「立春」にフォールバック表示されてしまう問題を解消。ダブルクォート内の改行を安全にパースする共通CSVパーサー（`parseCsvContent`）を導入し、二十四節気（24件）および七十二候（72件）のインデックス整合性を担保。通知タップ時に正しい節気・候ページ（例: 秋分なら `/index.php?type=sekki&idx=15`）へ確実に遷移するように修正。
 - **Android PWA アプリアイコンの Maskable 対応**:
   `manifest.json` に `purpose: "maskable"` のアイコンが未定義だったため、Android のホーム画面でレガシーアイコン扱い（丸切り抜き＋背景枠）になり OS アイコン枠と馴染まなかった問題を解消。全面グラデーションかつ中央セーフゾーン内に4つの季節モチーフを収めた専用アイコン（`img/favicon/icon-192-maskable.png`, `img/favicon/icon-512-maskable.png`）を作成・追加し、`service-worker.js` のキャッシュ更新（v14）および `manifest.json` のネットワーク優先取得に対応。
+- **Android PWA フルスクリーン背景全面表示対応（iOS 互換維持）**:
+  Android（Galaxy等）の PWA 起動時に無効な `theme_color: "transparent"` と `standalone` 表示により上下に白いシステムバー領域が出ていた問題を解消。`manifest.json` に `display_override: ["fullscreen", "standalone"]`（`display: "standalone"` 維持で iOS の既存挙動を保護）および `theme_color` / `background_color: "#000000"` を設定。各HTML（`index.php`, `calendar.php`, `kou.php`）へ `viewport-fit=cover` を追加し、SCSS（`css/style.scss`, `css/calendar.scss`）にて背景画像を `position: fixed` で全面表示しつつ本文・一覧コンテンツには `env(safe-area-inset-*)` と `100dvh` を適用してカメラ穴・ノッチ被りを防止。`service-worker.js` のキャッシュバージョンを v15 へ更新。
 
 

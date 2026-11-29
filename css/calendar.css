@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&display=swap');
-
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&display=swap");
 :root {
   --color-spring: #f8b7cd; /* 桜色 */
   --color-summer: #5ac2d9; /* 空色 */
@@ -12,9 +12,14 @@
   --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+html {
+  height: auto;
+  background-color: var(--color-bg);
+}
+
 /* style.cssのoverflow: hiddenを上書き */
 body {
-  font-family: 'Noto Serif JP', serif;
+  font-family: "Noto Serif JP", serif;
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.7;
@@ -22,6 +27,10 @@ body {
   overflow: auto !important;
   height: auto !important;
   width: auto !important;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 .calendar-container {
@@ -79,25 +88,26 @@ h1::after {
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
-  a{
-    text-decoration: none;
-    color: var(--color-link);
-  }
 }
-#push-btn-area{
+.today-info a {
+  text-decoration: none;
+  color: var(--color-link);
+}
+
+#push-btn-area {
   display: block;
-  #push-subscribe-btn{
-    -webkit-appearance: none;
-    appearance: none;
-    all: unset;
-    background: #eee;
-    padding: 1em;
-    font-size: .5em;
-    border-radius: 5px;
-    border: 1px solid #ddd;
-    font-family: sans-serif;
-    cursor: pointer;
-  }
+}
+#push-btn-area #push-subscribe-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  all: unset;
+  background: #eee;
+  padding: 1em;
+  font-size: 0.5em;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  font-family: sans-serif;
+  cursor: pointer;
 }
 
 .today-info::before {
@@ -246,11 +256,9 @@ h1::after {
     padding: 1rem;
     margin: 1rem;
   }
-  
   .season-table {
     font-size: 0.9rem;
   }
-  
   .kou-item {
     padding: 0.3rem;
     margin: 0.3rem 0;
