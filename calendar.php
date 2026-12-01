@@ -9,6 +9,8 @@ $sekki_list = load_sekki_data('24sekki.csv');
 // 今日の候と節気を取得
 $today_kou = get_today_kou($kou_list);
 $today_sekki = get_today_sekki($sekki_list);
+$today_kou_idx = array_search($today_kou, $kou_list, true);
+$today_sekki_idx = array_search($today_sekki, $sekki_list, true);
 
 // 七十二候を優先する
 $today_calendar = $today_kou;
@@ -39,10 +41,6 @@ $kou_by_sekki = [];
 foreach ($sekki_list as $sekki_idx => $sekki) {
     $kou_by_sekki[$sekki_idx] = get_kou_for_sekki($sekki_idx, $kou_list, $sekki_list);
 }
-
-// 現在の月と日を取得
-$current_month = (int)date('n');
-$current_day = (int)date('j');
 
 // index.phpからのパラメータを取得
 $from_type = isset($_GET['from']) ? $_GET['from'] : '';
@@ -109,8 +107,9 @@ $from_idx = isset($_GET['idx']) ? (int)$_GET['idx'] : -1;
                             <th>
                                 <?php if (isset($sekki_by_month[$month])): ?>
                                     <?php foreach ($sekki_by_month[$month] as $sekki): ?>
-                                        <div class="kou-item <?php echo ($current_month == $month && check_date_in_range($current_month, $current_day, $sekki['開始年月日'], $sekki['終了年月日'])) ? 'current' : ''; ?>">
-                                            <a href="index.php?type=sekki&idx=<?php echo array_search($sekki, $sekki_list); ?>"><?php echo htmlspecialchars($sekki['節気名']); ?></a>
+                                        <?php $sekki_idx = array_search($sekki, $sekki_list, true); ?>
+                                        <div class="kou-item <?php echo ($sekki_idx === $today_sekki_idx) ? 'current' : ''; ?>">
+                                            <a href="index.php?type=sekki&idx=<?php echo $sekki_idx; ?>"><?php echo htmlspecialchars($sekki['節気名']); ?></a>
                                         </div>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
@@ -124,12 +123,12 @@ $from_idx = isset($_GET['idx']) ? (int)$_GET['idx'] : -1;
                             <td>
                                 <?php if (isset($sekki_by_month[$month])): ?>
                                     <?php foreach ($sekki_by_month[$month] as $sekki): ?>
-                                        <?php $sekki_idx = array_search($sekki, $sekki_list); ?>
+                                        <?php $sekki_idx = array_search($sekki, $sekki_list, true); ?>
                                         <?php if (isset($kou_by_sekki[$sekki_idx])): ?>
                                             <?php foreach ($kou_by_sekki[$sekki_idx] as $kou_info): ?>
                                                 <?php $kou = $kou_info['data'];
                                                 $kou_idx = $kou_info['idx']; ?>
-                                                <div class="kou-item <?php echo ($current_month == $month && check_date_in_range($current_month, $current_day, $kou['開始年月日'], $kou['終了年月日'])) ? 'current' : ''; ?>">
+                                                <div class="kou-item <?php echo ($kou_idx === $today_kou_idx) ? 'current' : ''; ?>">
                                                     <a href="index.php?type=kou&idx=<?php echo $kou_idx; ?>"><?php echo htmlspecialchars($kou['和名']); ?></a>
                                                 </div>
                                             <?php endforeach; ?>

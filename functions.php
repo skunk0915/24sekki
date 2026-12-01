@@ -82,9 +82,11 @@ function load_seasonal_words_data($csv_file) {
 function get_today_kou($kou_list) {
     $month = (int)date('n');
     $day = (int)date('j');
+    // 平年表記の CSV（第五候: 2/24〜2/28）において、うるう年の 2/29 は 2/28 末日の候（霞始靆）に含める
+    $effective_day = ($month === 2 && $day === 29) ? 28 : $day;
     
     foreach ($kou_list as $kou) {
-        if (check_date_in_range($month, $day, $kou['開始年月日'], $kou['終了年月日'])) {
+        if (check_date_in_range($month, $effective_day, $kou['開始年月日'], $kou['終了年月日'])) {
             return $kou;
         }
     }
