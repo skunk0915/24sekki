@@ -27,7 +27,7 @@
   - コンパクト（4×1）・標準（4×2）の2プロバイダを提供し、ホーム画面でのリサイズに応じてコンパクト／標準／大（季節のことばカード付き）へ自動適応
   - 全6テーマ対応（自動ライト・ダーク／和紙・墨／墨・漆黒／透過・白文字／透過・墨文字／季節写真背景）、ライブプレビュー付き配置・編集画面
   - アプリ基本画面は下部タブバーを置かず、公開中の `https://72kou.flow-t.net/` をフルスクリーン WebView でそのまま表示（ウィジェットタップ時は該当の節気・候URLを直接表示）
-  - こよみ一覧画面（`calendar.php`）の「今日の暦」エリアに Android アプリ専用の「ウィジェット設定」ボタンを差し込み、ネイティブ設定画面（`WidgetSettingsActivity`）を開く
+  - こよみ一覧画面（`calendar.php`）の「今日の暦」エリアでは、WebView で非対応となる Web Push の代わりに既存の時刻・頻度・ON/OFF UI を Android ネイティブ通知（`NotificationManager` + `AlarmManager` + `POST_NOTIFICATIONS`、節気初日優先・初候翌日ずらし・毎日通知・タップで該当ページ表示）へ自動接続し、同エリアに Android アプリ専用の「ウィジェット設定」ボタンを追加
   - ウィジェット表示用に既存 CSV 3種をビルド時に自動同期（`syncCalendarCsv`）、季節写真背景はオンライン取得＋端末内キャッシュ
   - ビルド: `node android-widget/build-apk.mjs`（`disk-queue.mjs` ＋ 内蔵SSD一時領域経由でテスト＆`android-widget/dist/sekki24-debug.apk` を出力）
 

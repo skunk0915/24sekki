@@ -4,8 +4,10 @@
     <!-- WebView 表示および季節写真背景テーマの画像取得用 -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- 端末再起動後に毎日0時のウィジェット自動更新アラームを再登録するため -->
+    <!-- 端末再起動後に毎日0時のウィジェット自動更新および通知アラームを再登録するため -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Android 13+ ローカル通知表示用 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -77,6 +79,15 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 二十四節気・七十二候の定時ローカル通知レシーバ -->
+        <receiver
+            android:name=".notification.CalendarNotificationReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="net.flowt.sekki24.ACTION_CALENDAR_NOTIFY" />
             </intent-filter>
         </receiver>
     </application>

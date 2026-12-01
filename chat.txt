@@ -195,3 +195,18 @@ AI: 独自に作り直していた横書きカードUIおよび下部タブバ�
 - android-widget/app/src/main/res/layout/activity_main.xml
 - android-widget/app/src/main/res/layout/fragment_settings.xml
 - (削除) android-widget/app/src/main/java/net/flowt/sekki24/ui/DetailFragment.kt, CalendarFragment.kt, SettingsFragment.kt および関連レイアウト・メニュー・アイコンリソース
+
+2026-12-01 13:07:20
+USER: アプリでプッシュ通知が設定できなくなってる
+AI: Android WebView は Web Push API（PushManager）非対応のため calendar.php の既存通知UIが「プッシュ非対応」となっていた問題を解消しました。Android ネイティブ通知（NotificationManager + AlarmManager + POST_NOTIFICATIONS 権限 + 端末再起動時の自動再予約）を実装し、check_notifications.php と同一の変更日判定ロジック（二十四節気の開始日を優先登録し、同日に重なる七十二候は空くまで翌日へずらす処理、および「節気・候の変更日のみ／毎日」の頻度切替・通知タップ時の該当暦URL遷移）を NotificationPlanner として移植・ユニットテストで検証しました。calendar.php 表示時に JS ブリッジ経由で既存の時刻セレクト・頻度セレクト・ON/OFFボタンをそのまま Android ネイティブ通知へ接続し、実機（SC-51F / Android 17）へのインストールと通知チャンネル・権限登録を確認しました。
+編集したファイルパス:
+- README.md
+- chat.txt
+- android-widget/app/src/main/AndroidManifest.xml
+- android-widget/app/src/main/java/net/flowt/sekki24/notification/NotificationPrefs.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/notification/NotificationPlanner.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/notification/CalendarNotificationManager.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/MainActivity.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/widget/WidgetScheduler.kt
+- android-widget/app/src/main/res/drawable/ic_notification_calendar.xml
+- android-widget/app/src/test/java/net/flowt/sekki24/NotificationPlannerTest.kt

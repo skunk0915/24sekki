@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import net.flowt.sekki24.data.AppLogger
 import net.flowt.sekki24.data.CalendarRepository
+import net.flowt.sekki24.notification.CalendarNotificationManager
 import java.time.ZonedDateTime
 
 object WidgetScheduler {
@@ -40,5 +41,6 @@ class DateChangeReceiver : BroadcastReceiver() {
         AppLogger.info(context, "DateChangeReceiver", "受信: $action")
         WidgetUpdater.updateAllWidgets(context, reason = action)
         WidgetScheduler.scheduleNextMidnightUpdate(context)
+        CalendarNotificationManager.scheduleIfEnabled(context)
     }
 }
