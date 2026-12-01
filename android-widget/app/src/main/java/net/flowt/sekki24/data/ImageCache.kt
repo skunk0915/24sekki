@@ -3,15 +3,6 @@ package net.flowt.sekki24.data
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.LinearGradient
-import android.graphics.Paint
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
-import android.graphics.Rect
-import android.graphics.RectF
-import android.graphics.Shader
 import android.util.LruCache
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -23,6 +14,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.roundToInt
 
 /**
  * 季節写真（外部URL）のオンライン取得と端末内ディスク＋メモリキャッシュ管理。
@@ -111,54 +103,20 @@ object ImageCache {
     }
 
     /**
-     * ウィジェットの季節写真テーマ用に、センタークロップ＋角丸＋暗色グラデーションを焼き込んだ Bitmap を生成する。
+     * ウィジェットの季節写真テーマ用に、元画像のアスペクト比を維持したまま長辺を [maxEdgePx] 以下へ収めた Bitmap を返す。
+     * 角丸クリップはレイアウト側の clipToOutline、暗色グラデーションはオーバーレイ drawable で描画するため、
+     * ここでは角丸やグラデーションを焼き込まない（縦横比の異なるウィジェット枠でも角丸が楕円に歪まない）。
      */
-    fun renderWidgetPhotoBackground(
+    fun prepareWidgetPhotoBitmap(
         source: Bitmap,
-        targetWidth: Int,
-        targetHeight: Int,
-        cornerRadiusPx: Float
+        maxEdgePx: Int = 720
     ): Bitmap {
-        val out = Bitmap.createBitmap(targetWidth, targetHeight, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(out)
-
-        // 角丸マスク描画
-        val rect = RectF(0f, 0f, targetWidth.toFloat(), targetHeight.toFloat())
-        val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-        canvas.drawRoundRect(rect, cornerRadiusPx, cornerRadiusPx, maskPaint)
-
-        // センタークロップで画像を合成
-        val scale = maxOf(
-            targetWidth.toFloat() / source.width.toFloat(),
-            targetHeight.toFloat() / source.height.toFloat()
-        )
-        val scaledW = source.width * scale
-        val scaledH = source.height * scale
-        val left = (targetWidth - scaledW) / 2f
-        val top = (targetHeight - scaledH) / 2f
-        val dstRect = RectF(left, top, left + scaledW, top + scaledH)
-
-        val imgPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
-            xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
-        }
-        canvas.drawBitmap(source, null, dstRect, imgPaint)
-
-        // 白文字が読みやすくなるよう上下グラデーションの墨ベールを合成
-        val scrimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
-            shader = LinearGradient(
-                0f, 0f, 0f, targetHeight.toFloat(),
-                intArrayOf(
-                    Color.argb(115, 16, 14, 12),
-                    Color.argb(145, 16, 14, 12),
-                    Color.argb(190, 14, 12, 10)
-                ),
-                floatArrayOf(0f, 0.5f, 1f),
-                Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawRect(Rect(0, 0, targetWidth, targetHeight), scrimPaint)
-        return out
+        val longest = maxOf(source.width, source.height)
+        if (longest <= maxEdgePx || longest <= 0) return source
+        val scale = maxEdgePx.toFloat() / longest.toFloat()
+        val dstW = (source.width * scale).roundToInt().coerceAtLeast(1)
+        val dstH = (source.height * scale).roundToInt().coerceAtLeast(1)
+        return Bitmap.createScaledBitmap(source, dstW, dstH, true)
     }
 
     private fun downloadToFile(urlString: String, targetFile: File) {

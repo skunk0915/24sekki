@@ -33,6 +33,9 @@
 
 ## 改修履歴・運用メモ
 
+- **Android ウィジェット季節写真テーマの角丸歪み修正**:
+  写真テーマで固定サイズ Bitmap（`640×180` 等）に角丸と暗色グラデーションを焼き込み `ImageView` の `scaleType="fitXY"` で引き伸ばしていたため、実表示枠の縦横比に合わせて角丸が楕円に歪む問題を修正。全6ウィジェットレイアウトの `ImageView` を `centerCrop` へ変更し、暗色グラデーションはオーバーレイ drawable（`bg_widget_photo_scrim.xml`）へ分離、角丸はルート View の `clipToOutline="true"`（＋`20dp` 角丸背景 drawable）で正円にクリップする方式へ統一（プレビュー描画・`ImageCache.prepareWidgetPhotoBitmap` 含む）。
+
 - **こよみ一覧（`calendar.php`）の現在の暦ハイライト欠落修正（月またぎ・うるう日対応）**:
   `calendar.php` のハイライト判定に `$current_month == $month` 条件が含まれていたため、前月列に配置された月またぎの節気・候（例: 12/1 時点の小雪 11/22〜12/6・朔風払葉 11/27〜12/1 など、年間約60日分）で `.current` クラスが付与されない不具合を修正。`get_today_sekki()` / `get_today_kou()` のインデックス一致で判定するように一元化し、あわせて `functions.php` の `get_today_kou()` にうるう日（2/29→第五候「霞始靆」）補正を追加して全366日で一意にハイライトされることを確認・カゴヤVPS本番環境へ反映済み。
 

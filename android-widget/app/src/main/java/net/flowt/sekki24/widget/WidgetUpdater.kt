@@ -194,25 +194,21 @@ object WidgetUpdater {
         val views = RemoteViews(context.packageName, layoutId)
         val palette = resolvePalette(context, settings.theme)
 
-        // 背景と写真
+        // 背景と写真（角丸は widget_root の background outline + clipToOutline で正円にクリップ）
         views.setInt(R.id.widget_root, "setBackgroundResource", palette.backgroundRes)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val shouldClipOutline = settings.theme != WidgetTheme.TRANSPARENT_LIGHT &&
+                settings.theme != WidgetTheme.TRANSPARENT_DARK
+            views.setBoolean(R.id.widget_root, "setClipToOutline", shouldClipOutline)
+        }
         if (settings.theme == WidgetTheme.PHOTO && photoBitmap != null) {
-            val (targetW, targetH) = when (tier) {
-                WidgetSizeTier.COMPACT -> 640 to 180
-                WidgetSizeTier.STANDARD -> 640 to 320
-                WidgetSizeTier.LARGE -> 640 to 460
-            }
-            val density = context.resources.displayMetrics.density
-            val roundedPhoto = ImageCache.renderWidgetPhotoBackground(
-                source = photoBitmap,
-                targetWidth = targetW,
-                targetHeight = targetH,
-                cornerRadiusPx = 20f * density
-            )
-            views.setImageViewBitmap(R.id.widget_bg_photo, roundedPhoto)
+            val scaledPhoto = ImageCache.prepareWidgetPhotoBitmap(photoBitmap, maxEdgePx = 720)
+            views.setImageViewBitmap(R.id.widget_bg_photo, scaledPhoto)
             views.setViewVisibility(R.id.widget_bg_photo, View.VISIBLE)
+            views.setViewVisibility(R.id.widget_bg_scrim, View.VISIBLE)
         } else {
             views.setViewVisibility(R.id.widget_bg_photo, View.GONE)
+            views.setViewVisibility(R.id.widget_bg_scrim, View.GONE)
         }
 
         // 季節バッジ

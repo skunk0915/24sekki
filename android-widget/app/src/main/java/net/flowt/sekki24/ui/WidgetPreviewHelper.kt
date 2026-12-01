@@ -43,21 +43,19 @@ object WidgetPreviewHelper {
 
         val root = view.findViewById<View>(R.id.widget_root)
         root.setBackgroundResource(palette.backgroundRes)
+        root.clipToOutline = settings.theme != WidgetTheme.TRANSPARENT_LIGHT &&
+            settings.theme != WidgetTheme.TRANSPARENT_DARK
 
         val bgPhoto = view.findViewById<ImageView>(R.id.widget_bg_photo)
+        val bgScrim = view.findViewById<ImageView>(R.id.widget_bg_scrim)
         if (settings.theme == WidgetTheme.PHOTO && photoBitmap != null) {
-            val (targetW, targetH) = if (tier == WidgetSizeTier.COMPACT) 640 to 160 else 640 to 320
-            val density = context.resources.displayMetrics.density
-            val rounded = ImageCache.renderWidgetPhotoBackground(
-                source = photoBitmap,
-                targetWidth = targetW,
-                targetHeight = targetH,
-                cornerRadiusPx = 20f * density
-            )
-            bgPhoto.setImageBitmap(rounded)
+            val scaled = ImageCache.prepareWidgetPhotoBitmap(photoBitmap, maxEdgePx = 720)
+            bgPhoto.setImageBitmap(scaled)
             bgPhoto.visibility = View.VISIBLE
+            bgScrim.visibility = View.VISIBLE
         } else {
             bgPhoto.visibility = View.GONE
+            bgScrim.visibility = View.GONE
         }
 
         val badgeBg = when (today.sekki.season) {

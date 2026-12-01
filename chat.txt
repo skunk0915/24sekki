@@ -219,3 +219,20 @@ AI: AndroidアプリがWebViewで表示しているこよみ一覧（calendar.ph
 - functions.php
 - README.md
 - chat.txt
+
+2026-12-01 21:48:43
+USER: ウィジェットの角丸が不格好なのは、このホーム画面側のせいですか？
+AI: 季節写真テーマのウィジェット角丸が楕円に歪んで不格好になっていた原因を修正しました。従来は ImageCache.renderWidgetPhotoBackground() で固定サイズ（640×180 等）の Bitmap に角丸と暗色グラデーションを焼き込み、ImageView の scaleType="fitXY" で実表示枠へ引き伸ばしていたため、角丸が横長の楕円に変形していました。全6ウィジェットレイアウトの ImageView を centerCrop へ変更し、暗色グラデーションを専用オーバーレイ drawable（bg_widget_photo_scrim.xml）へ分離したうえで、ルート View の clipToOutline="true"（API 31+ / プレビュー含む）と 20dp 角丸背景 drawable で真円クリップする方式へ統一しました。あわせて ImageCache.prepareWidgetPhotoBitmap() でアスペクト比維持のリサイズのみ行うよう整理し、単体テスト通過および Debug APK（android-widget/dist/sekki24-debug.apk）再ビルドを確認しました。
+編集したファイルパス:
+- android-widget/app/src/main/res/drawable/bg_widget_photo_scrim.xml
+- android-widget/app/src/main/res/layout/widget_compact_card.xml
+- android-widget/app/src/main/res/layout/widget_compact_shadow.xml
+- android-widget/app/src/main/res/layout/widget_standard_card.xml
+- android-widget/app/src/main/res/layout/widget_standard_shadow.xml
+- android-widget/app/src/main/res/layout/widget_large_card.xml
+- android-widget/app/src/main/res/layout/widget_large_shadow.xml
+- android-widget/app/src/main/java/net/flowt/sekki24/data/ImageCache.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/widget/WidgetUpdater.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/WidgetPreviewHelper.kt
+- README.md
+- chat.txt
