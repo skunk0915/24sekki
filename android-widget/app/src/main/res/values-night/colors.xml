@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">@color/sumi_bg</color>
+    <color name="app_surface">@color/sumi_surface</color>
+    <color name="app_card">@color/sumi_surface</color>
+    <color name="app_stroke">@color/sumi_stroke</color>
+    <color name="app_text_primary">@color/sumi_text_primary</color>
+    <color name="app_text_secondary">@color/sumi_text_secondary</color>
+    <color name="app_text_muted">@color/sumi_text_muted</color>
+    <color name="app_accent">#C98A74</color>
+    <color name="app_on_accent">#1A1614</color>
+</resources>

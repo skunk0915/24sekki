@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">二十四節気・七十二候</string>
+    <string name="widget_compact_label">二十四節気・七十二候（コンパクト）</string>
+    <string name="widget_compact_description">今日の二十四節気と七十二候をスリムに表示。リサイズで詳細表示にも対応。</string>
+    <string name="widget_standard_label">二十四節気・七十二候（標準・解説）</string>
+    <string name="widget_standard_description">今日の二十四節気・七十二候・一言解説・季節のことばを表示。テーマ切替対応。</string>
+    <string name="widget_config_title">ウィジェットの設定</string>
+
+    <string name="nav_detail">こよみ解説</string>
+    <string name="nav_calendar">こよみ一覧</string>
+    <string name="nav_settings">ウィジェット設定</string>
+
+    <string name="tab_sekki">二十四節気</string>
+    <string name="tab_kou">七十二候</string>
+    <string name="label_seasonal_words">季節のことば</string>
+    <string name="label_today">今日</string>
+    <string name="action_go_today">今日へ戻る</string>
+    <string name="action_retry">再読み込み</string>
+    <string name="action_apply_widget">この設定でウィジェットを配置</string>
+    <string name="action_save_settings">設定を保存して反映</string>
+</resources>

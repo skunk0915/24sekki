@@ -8,3 +8,13 @@ push-server/.env
 .vscode/sftp.json
 node_modules/
 .DS_Store
+
+# Android widget build artifacts
+android-widget/.gradle/
+android-widget/local.properties
+android-widget/build/
+android-widget/app/build/
+android-widget/app/src/main/assets/*.csv
+android-widget/dist/
+android-widget/*.iml
+android-widget/.idea/

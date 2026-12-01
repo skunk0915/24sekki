@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#171614</color>
+
+    <!-- 和紙（ライト）パレット -->
+    <color name="washi_bg">#F6F1E7</color>
+    <color name="washi_surface">#EDE5D6</color>
+    <color name="washi_stroke">#D6CBB8</color>
+    <color name="washi_text_primary">#221E1A</color>
+    <color name="washi_text_secondary">#685E52</color>
+    <color name="washi_text_muted">#8A7E70</color>
+
+    <!-- 墨（ダーク）パレット -->
+    <color name="sumi_bg">#171614</color>
+    <color name="sumi_surface">#22201D</color>
+    <color name="sumi_stroke">#3A352F</color>
+    <color name="sumi_text_primary">#EFE8DA</color>
+    <color name="sumi_text_secondary">#B5AA99</color>
+    <color name="sumi_text_muted">#8C8273</color>
+
+    <!-- アプリ自動テーマ（ライト既定、values-night でダークに切替） -->
+    <color name="app_bg">@color/washi_bg</color>
+    <color name="app_surface">@color/washi_surface</color>
+    <color name="app_card">@color/washi_bg</color>
+    <color name="app_stroke">@color/washi_stroke</color>
+    <color name="app_text_primary">@color/washi_text_primary</color>
+    <color name="app_text_secondary">@color/washi_text_secondary</color>
+    <color name="app_text_muted">@color/washi_text_muted</color>
+    <color name="app_accent">#8F4B3B</color>
+    <color name="app_on_accent">#FFFBF5</color>
+
+    <!-- 季節アクセントカラー（春・夏・秋・冬） -->
+    <color name="season_spring">#B55D6D</color>
+    <color name="season_summer">#3E7C62</color>
+    <color name="season_autumn">#B3622F</color>
+    <color name="season_winter">#466582</color>
+
+    <!-- 写真/透過用 -->
+    <color name="overlay_text_primary">#FFFDF9</color>
+    <color name="overlay_text_secondary">#E6EFE8DA</color>
+    <color name="overlay_text_muted">#CCDDD5C7</color>
+    <color name="overlay_shadow">#CC000000</color>
+    <color name="transparent_dark_shadow">#AAFFFFFF</color>
+    <color name="photo_placeholder_bg">#2A2724</color>
+</resources>

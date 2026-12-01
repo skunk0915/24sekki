@@ -145,3 +145,39 @@ AI: 直前の改修でhtml要素にbackground: #000を追加したことによ�
 - kou.php
 - service-worker.js
 - chat.txt
+
+2026-12-01 12:53:50
+USER: androidウィジェット作れるか。二十四節気と七十二候を表示するやつ
+AI: 本リポジトリ配下の android-widget/ に、二十四節気・七十二候を表示するネイティブ Android アプリ＆ホーム画面ウィジェット（Kotlin / AppWidget / Material 3）を新規作成しました。既存の 24sekki.csv / 72kou.csv / seasonal_words.csv をビルド時に自動同期（syncCalendarCsv）し、RFC 4180 準拠パーサーと年跨ぎ（冬至・第六十六候）・うるう日（2/29→第五候）対応の暦判定ロジックを実装して全366日のユニットテストを通過させました。ウィジェットはコンパクト（4×1）と標準（4×2）の2種類を用意し、リサイズに応じてコンパクト／標準／大（季節のことばカード付き）へ自動適応するレスポンシブ表示と、全6テーマ（自動ライト・ダーク／和紙・墨／墨・漆黒／透過・白文字／透過・墨文字／季節写真背景）、毎日0時（JST）自動更新および日付変更・再起動レシーバを実装しました。ウィジェットタップで開くアプリ内解説画面（季節写真ヘッダー・本文・季節のことば・節気↔候の相互リンク・前後ナビ）、こよみ一覧（24節気／72候）、ライブプレビュー付きウィジェット設定・配置画面、10MB上限ローテーションログも備えています。disk-queue.mjs と内蔵SSD一時領域を使うビルドスクリプト（android-widget/build-apk.mjs）で APK を生成し、ワイヤレスデバッグ経由で Android 実機（SC-51F / Android 17）へインストール・起動・ウィジェット登録を確認しました。なお初回実機確認で検出した DetailFragment 二重生成および ImageCache 並列保存競合も排他制御と一時ファイルユニーク化で修正済みです。
+編集したファイルパス:
+- .gitignore
+- README.md
+- chat.txt
+- android-widget/settings.gradle.kts
+- android-widget/build.gradle.kts
+- android-widget/gradle.properties
+- android-widget/gradlew
+- android-widget/gradlew.bat
+- android-widget/gradle/wrapper/gradle-wrapper.jar
+- android-widget/gradle/wrapper/gradle-wrapper.properties
+- android-widget/build-apk.mjs
+- android-widget/app/build.gradle.kts
+- android-widget/app/proguard-rules.pro
+- android-widget/app/src/main/AndroidManifest.xml
+- android-widget/app/src/main/java/net/flowt/sekki24/data/Models.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/data/CsvParser.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/data/CalendarRepository.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/data/AppLogger.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/data/WidgetPrefs.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/data/ImageCache.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/widget/WidgetUpdater.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/widget/SekkiWidgetProviders.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/widget/WidgetScheduler.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/MainActivity.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/DetailFragment.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/CalendarFragment.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/WidgetPreviewHelper.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/SettingsFragment.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/WidgetConfigActivity.kt
+- android-widget/app/src/main/res/ (layouts, drawables, values, values-night, xml, menu, mipmap-*)
+- android-widget/app/src/test/java/net/flowt/sekki24/CalendarRepositoryTest.kt
