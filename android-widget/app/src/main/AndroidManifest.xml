@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 季節写真背景テーマおよび詳細画面ヘッダー写真取得用 -->
+    <!-- WebView 表示および季節写真背景テーマの画像取得用 -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- 端末再起動後に毎日0時のウィジェット自動更新アラームを再登録するため -->
@@ -17,6 +17,7 @@
 
         <activity
             android:name=".ui.MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
             android:launchMode="singleTop">
             <intent-filter>
@@ -24,6 +25,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.WidgetSettingsActivity"
+            android:exported="false"
+            android:label="@string/nav_settings" />
 
         <activity
             android:name=".ui.WidgetConfigActivity"

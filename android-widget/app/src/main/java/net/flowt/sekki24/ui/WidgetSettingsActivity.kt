@@ -4,12 +4,14 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.RadioButton
 import android.widget.Toast
-import androidx.fragment.app.Fragment
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -29,11 +31,12 @@ import net.flowt.sekki24.widget.StandardSekkiWidgetProvider
 import net.flowt.sekki24.widget.WidgetSizeTier
 import net.flowt.sekki24.widget.WidgetUpdater
 
-class SettingsFragment : Fragment() {
+/**
+ * こよみ一覧画面（calendar.php）の「ウィジェット設定」ボタンから開く専用設定画面。
+ */
+class WidgetSettingsActivity : AppCompatActivity() {
 
-    private var _binding: FragmentSettingsBinding? = null
-    private val binding get() = _binding!!
-
+    private lateinit var binding: FragmentSettingsBinding
     private lateinit var today: TodayCalendar
     private var placedWidgets: List<Pair<Int, Boolean>> = emptyList()
     private var selectedTargetWidgetId: Int = TARGET_ALL
@@ -41,19 +44,22 @@ class SettingsFragment : Fragment() {
     private var cachedPreviewPhoto: Bitmap? = null
     private var previewPhotoStatus: String? = null
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentSettingsBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        binding = FragmentSettingsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        val ctx = requireContext()
-        today = CalendarRepository.getInstance(ctx).getTodayCalendar()
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.updatePadding(top = bars.top, bottom = bars.bottom)
+            insets
+        }
+
+        today = CalendarRepository.getInstance(this).getTodayCalendar()
+
+        binding.btnSettingsBack.visibility = View.VISIBLE
+        binding.btnSettingsBack.setOnClickListener { finish() }
 
         setupThemeRadios()
         setupTapTargetRadios()
@@ -78,11 +84,11 @@ class SettingsFragment : Fragment() {
         }
 
         binding.btnClearCache.setOnClickListener {
-            ImageCache.clearCache(ctx)
+            ImageCache.clearCache(this)
             cachedPreviewPhoto = null
             refreshCacheStats()
             updatePreviews()
-            Toast.makeText(ctx, "写真キャッシュを削除しました", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "写真キャッシュを削除しました", Toast.LENGTH_SHORT).show()
         }
 
         binding.btnViewLogs.setOnClickListener {
@@ -97,8 +103,7 @@ class SettingsFragment : Fragment() {
     }
 
     private fun refreshPlacedWidgetsUi() {
-        val ctx = requireContext()
-        placedWidgets = WidgetUpdater.getAllPlacedWidgetIds(ctx)
+        placedWidgets = WidgetUpdater.getAllPlacedWidgetIds(this)
         val compactCount = placedWidgets.count { it.second }
         val standardCount = placedWidgets.count { !it.second }
 
@@ -109,46 +114,45 @@ class SettingsFragment : Fragment() {
         }
 
         binding.targetWidgetChips.removeAllViews()
-        val allChip = Chip(ctx).apply {
+        val allChip = Chip(this).apply {
             id = View.generateViewId()
             text = if (placedWidgets.isEmpty()) "既定設定（新規配置時）" else "すべてに一括適用"
             isCheckable = true
             isChecked = true
             setOnClickListener {
                 selectedTargetWidgetId = TARGET_ALL
-                loadSettingsIntoUi(WidgetPrefs.getDefaultSettings(ctx))
+                loadSettingsIntoUi(WidgetPrefs.getDefaultSettings(this@WidgetSettingsActivity))
             }
         }
         binding.targetWidgetChips.addView(allChip)
 
         placedWidgets.forEachIndexed { idx, (widgetId, isCompact) ->
             val label = if (isCompact) "コンパクト #${idx + 1}" else "標準 #${idx + 1}"
-            val chip = Chip(ctx).apply {
+            val chip = Chip(this).apply {
                 id = View.generateViewId()
                 text = label
                 isCheckable = true
                 setOnClickListener {
                     selectedTargetWidgetId = widgetId
-                    loadSettingsIntoUi(WidgetPrefs.getSettings(ctx, widgetId))
+                    loadSettingsIntoUi(WidgetPrefs.getSettings(this@WidgetSettingsActivity, widgetId))
                 }
             }
             binding.targetWidgetChips.addView(chip)
         }
 
         selectedTargetWidgetId = TARGET_ALL
-        loadSettingsIntoUi(WidgetPrefs.getDefaultSettings(ctx))
+        loadSettingsIntoUi(WidgetPrefs.getDefaultSettings(this))
     }
 
     private fun setupThemeRadios() {
-        val ctx = requireContext()
         binding.themeRadioGroup.removeAllViews()
         WidgetTheme.entries.forEach { theme ->
-            val rb = RadioButton(ctx).apply {
+            val rb = RadioButton(this).apply {
                 id = View.generateViewId()
                 tag = theme
                 text = "${theme.label}\n${theme.summary}"
                 setPadding(8, 12, 8, 12)
-                setTextColor(ctx.getColor(R.color.app_text_primary))
+                setTextColor(getColor(R.color.app_text_primary))
             }
             binding.themeRadioGroup.addView(rb)
         }
@@ -162,15 +166,14 @@ class SettingsFragment : Fragment() {
     }
 
     private fun setupTapTargetRadios() {
-        val ctx = requireContext()
         binding.tapTargetRadioGroup.removeAllViews()
         TapTargetMode.entries.forEach { mode ->
-            val rb = RadioButton(ctx).apply {
+            val rb = RadioButton(this).apply {
                 id = View.generateViewId()
                 tag = mode
                 text = mode.label
                 setPadding(8, 10, 8, 10)
-                setTextColor(ctx.getColor(R.color.app_text_primary))
+                setTextColor(getColor(R.color.app_text_primary))
             }
             binding.tapTargetRadioGroup.addView(rb)
         }
@@ -209,9 +212,8 @@ class SettingsFragment : Fragment() {
             previewPhotoStatus = null
             return
         }
-        val ctx = requireContext()
         val url = WidgetUpdater.resolvePhotoUrl(today, workingSettings)
-        val cached = ImageCache.getCachedBitmapSync(ctx, url, 720, 480)
+        val cached = ImageCache.getCachedBitmapSync(this, url, 720, 480)
         if (cached != null) {
             cachedPreviewPhoto = cached
             previewPhotoStatus = null
@@ -219,9 +221,8 @@ class SettingsFragment : Fragment() {
         }
         cachedPreviewPhoto = null
         previewPhotoStatus = "季節写真を読み込み中..."
-        viewLifecycleOwner.lifecycleScope.launch {
-            val res = ImageCache.loadBitmap(ctx, url, 720, 480)
-            if (_binding == null) return@launch
+        lifecycleScope.launch {
+            val res = ImageCache.loadBitmap(this@WidgetSettingsActivity, url, 720, 480)
             res.onSuccess { bmp ->
                 cachedPreviewPhoto = bmp
                 previewPhotoStatus = null
@@ -235,9 +236,8 @@ class SettingsFragment : Fragment() {
     }
 
     private fun updatePreviews() {
-        val ctx = requireContext()
         WidgetPreviewHelper.renderPreview(
-            context = ctx,
+            context = this,
             container = binding.previewCompactContainer,
             tier = WidgetSizeTier.COMPACT,
             today = today,
@@ -246,7 +246,7 @@ class SettingsFragment : Fragment() {
             statusNote = previewPhotoStatus
         )
         WidgetPreviewHelper.renderPreview(
-            context = ctx,
+            context = this,
             container = binding.previewStandardContainer,
             tier = WidgetSizeTier.STANDARD,
             today = today,
@@ -257,70 +257,65 @@ class SettingsFragment : Fragment() {
     }
 
     private fun applyCurrentSettings() {
-        val ctx = requireContext()
-        val manager = AppWidgetManager.getInstance(ctx)
+        val manager = AppWidgetManager.getInstance(this)
         if (selectedTargetWidgetId == TARGET_ALL) {
             if (placedWidgets.isEmpty()) {
-                WidgetPrefs.saveSettings(ctx, 0, workingSettings)
+                WidgetPrefs.saveSettings(this, 0, workingSettings)
             } else {
                 placedWidgets.forEach { (id, _) ->
-                    WidgetPrefs.saveSettings(ctx, id, workingSettings)
+                    WidgetPrefs.saveSettings(this, id, workingSettings)
                 }
             }
-            WidgetUpdater.updateAllWidgets(ctx, reason = "settings_apply_all")
-            Toast.makeText(ctx, "設定を保存し、ウィジェットに反映しました", Toast.LENGTH_SHORT).show()
+            WidgetUpdater.updateAllWidgets(this, reason = "settings_apply_all")
+            Toast.makeText(this, "設定を保存し、ウィジェットに反映しました", Toast.LENGTH_SHORT).show()
         } else {
-            WidgetPrefs.saveSettings(ctx, selectedTargetWidgetId, workingSettings)
+            WidgetPrefs.saveSettings(this, selectedTargetWidgetId, workingSettings)
             val isCompact = placedWidgets.firstOrNull { it.first == selectedTargetWidgetId }?.second ?: false
             WidgetUpdater.updateWidget(
-                context = ctx,
+                context = this,
                 manager = manager,
                 appWidgetId = selectedTargetWidgetId,
                 defaultTier = if (isCompact) WidgetSizeTier.COMPACT else WidgetSizeTier.STANDARD
             )
-            Toast.makeText(ctx, "選択したウィジェットに反映しました", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "選択したウィジェットに反映しました", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun requestPinWidget(providerClass: Class<*>) {
-        val ctx = requireContext()
-        val manager = AppWidgetManager.getInstance(ctx)
+        val manager = AppWidgetManager.getInstance(this)
         if (!manager.isRequestPinAppWidgetSupported) {
             Toast.makeText(
-                ctx,
+                this,
                 "お使いのランチャーでは直接追加に非対応です。ホーム画面を長押しして「ウィジェット」から追加してください。",
                 Toast.LENGTH_LONG
             ).show()
             return
         }
-        // 現在の選択設定を既定設定として保存してからピン留めリクエスト
-        WidgetPrefs.saveSettings(ctx, 0, workingSettings)
-        val provider = ComponentName(ctx, providerClass)
+        WidgetPrefs.saveSettings(this, 0, workingSettings)
+        val provider = ComponentName(this, providerClass)
         val ok = manager.requestPinAppWidget(provider, null, null)
         if (!ok) {
-            Toast.makeText(ctx, "ウィジェットの追加リクエストを開始できませんでした", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "ウィジェットの追加リクエストを開始できませんでした", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun refreshCacheStats() {
-        val ctx = requireContext()
-        val (count, bytes) = ImageCache.getCacheStats(ctx)
-        val logBytes = AppLogger.getLogSizeBytes(ctx)
+        val (count, bytes) = ImageCache.getCacheStats(this)
+        val logBytes = AppLogger.getLogSizeBytes(this)
         binding.cacheStatsText.text =
             "写真キャッシュ：${count}枚（${formatSize(bytes)}） ／ ログ：${formatSize(logBytes)}（上限10MB）"
     }
 
     private fun showLogDialog() {
-        val ctx = requireContext()
-        val text = AppLogger.readRecentLines(ctx, 80)
-        MaterialAlertDialogBuilder(ctx)
+        val text = AppLogger.readRecentLines(this, 80)
+        MaterialAlertDialogBuilder(this)
             .setTitle("動作ログ（直近80行）")
             .setMessage(text)
             .setPositiveButton("閉じる", null)
             .setNeutralButton("ログ削除") { _, _ ->
-                AppLogger.clearLogs(ctx)
+                AppLogger.clearLogs(this)
                 refreshCacheStats()
-                Toast.makeText(ctx, "ログを削除しました", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "ログを削除しました", Toast.LENGTH_SHORT).show()
             }
             .show()
     }
@@ -331,11 +326,6 @@ class SettingsFragment : Fragment() {
             bytes < 1024 * 1024 -> "%.1f KB".format(bytes / 1024.0)
             else -> "%.2f MB".format(bytes / (1024.0 * 1024.0))
         }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 
     companion object {

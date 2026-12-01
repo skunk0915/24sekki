@@ -181,3 +181,17 @@ AI: 本リポジトリ配下の android-widget/ に、二十四節気・七十�
 - android-widget/app/src/main/java/net/flowt/sekki24/ui/WidgetConfigActivity.kt
 - android-widget/app/src/main/res/ (layouts, drawables, values, values-night, xml, menu, mipmap-*)
 - android-widget/app/src/test/java/net/flowt/sekki24/CalendarRepositoryTest.kt
+
+2026-12-01 13:02:20
+USER: え、なにこのアプリ。ウィジェットはいいけど、基本の画面全然別物やん
+AI: 独自に作り直していた横書きカードUIおよび下部タブバーをすべて廃止し、MainActivity を公開中の https://72kou.flow-t.net/ をそのまま表示するフルスクリーン WebView へ刷新しました。ウィジェットタップ時は該当する節気・候の URL（index.php?type=...&idx=...）を直接開き、既存Webアプリと同一の縦書き・全面季節写真背景・横スクロール表示で閲覧できます。また、ウィジェット設定画面を独立した WidgetSettingsActivity へ分離し、こよみ一覧画面（calendar.php）の「今日の暦」エリアに Android アプリ実行時のみ既存デザインに馴染む「ウィジェット設定」ボタンを JS ブリッジ経由で表示する構成にしました。不要になった独自画面コード・レイアウト・依存ライブラリを削除し、ユニットテスト通過・APK再ビルド（6.27 MB）・実機再インストールと起動確認を行いました。
+編集したファイルパス:
+- README.md
+- chat.txt
+- android-widget/app/build.gradle.kts
+- android-widget/app/src/main/AndroidManifest.xml
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/MainActivity.kt
+- android-widget/app/src/main/java/net/flowt/sekki24/ui/WidgetSettingsActivity.kt
+- android-widget/app/src/main/res/layout/activity_main.xml
+- android-widget/app/src/main/res/layout/fragment_settings.xml
+- (削除) android-widget/app/src/main/java/net/flowt/sekki24/ui/DetailFragment.kt, CalendarFragment.kt, SettingsFragment.kt および関連レイアウト・メニュー・アイコンリソース
